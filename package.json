@@ -1,0 +1,58 @@
+{
+  "name": "roompulse",
+  "version": "1.0.0",
+  "description": "Room-visible AI meeting facilitator with local transcription, heartbeat reviews, and session exports.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "demo": "ROOMPULSE_PI_MODE=local ROOMPULSE_JEV_DEMO=1 next dev --hostname 127.0.0.1 --port 3000",
+    "dev": "next dev",
+    "dev:strict": "ROOMPULSE_REQUIRE_PI=1 NEXT_PUBLIC_ROOMPULSE_REQUIRE_PI=1 next dev",
+    "transcription": "cd services/transcription && if [ -f ../../.env.local ]; then export UV_ENV_FILE=../../.env.local; fi && uv run python serve.py",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build",
+    "start": "next start",
+    "smoke:heartbeat": "node scripts/smoke-heartbeat.mjs",
+    "replay:jev": "node scripts/replay-jev.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hilo-Hilo/roompulse.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/Hilo-Hilo/roompulse/issues"
+  },
+  "homepage": "https://github.com/Hilo-Hilo/roompulse#readme",
+  "dependencies": {
+    "@earendil-works/pi-ai": "1.8.0",
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@earendil-works/pi-schema": "1.8.0",
+    "next": "^16.2.6",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "overrides": {
+    "postcss": "^8.5.14"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^25.6.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "jsdom": "^29.1.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.5"
+  }
+}
